@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entorno de Simulación Dual - Aduanas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1a2035 0%, #0a0c14 100%);
+        }
+        /* Fondos base simulados dentro de los dispositivos */
+        .device-bg {
+            background: radial-gradient(circle at 50% 0%, #161b30 0%, #080a10 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .card-active {
+            background: rgba(59, 130, 246, 0.15) !important;
+            border-color: rgba(59, 130, 246, 0.5) !important;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+        }
+        /* Silueta Física iPhone 17 Pro */
+        .iphone-17 {
+            width: 310px;
+            height: 610px;
+            border: 10px solid #2e3039;
+            border-radius: 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+            flex-shrink: 0;
+        }
+        /* Dynamic Island del iPhone 17 Pro */
+        .dynamic-island {
+            width: 80px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 20px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+        }
+        /* Silueta Física iPad Pro */
+        .ipad-pro {
+            width: 660px;
+            height: 450px;
+            border: 14px solid #1e2026;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            position: relative;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="text-slate-200 h-screen overflow-hidden p-4 flex flex-col justify-between">
+
+    <!-- Encabezado Limpio -->
+    <div class="text-center w-full max-w-xl mx-auto flex-none">
+        <h1 class="text-xs font-bold text-blue-400 tracking-widest uppercase">Entorno de Simulación Arquitectónica</h1>
+        <p class="text-[11px] text-slate-400 mt-0.5">Demostración en hardware: iPhone 17 Pro & iPad Pro Operativo</p>
+    </div>
+
+    <!-- CONTENEDOR CENTRAL: Alineación simétrica perfecta -->
+    <div class="flex-1 flex flex-col md:flex-row items-center justify-center gap-12 w-full max-w-6xl mx-auto overflow-hidden my-auto">
+        
+        <!-- ==================== DISPOSITIVO 1: IPHONE 17 PRO (VIAJERO) ==================== -->
+        <div class="flex flex-col items-center gap-2 flex-none">
+            <span class="text-[10px] uppercase font-mono tracking-wider text-slate-500">Portal Viajero (iOS Mobile)</span>
+            <div class="iphone-17 border-slate-800 bg-black overflow-hidden flex flex-col justify-start">
+                <div class="dynamic-island"></div>
+                
+                <!-- Pantalla interna del iPhone estructurada de forma limpia -->
+                <div class="flex-1 device-bg p-3.5 pt-9 flex flex-col justify-start gap-3 overflow-y-auto overflow-x-hidden text-[11px]">
+                    <div class="text-center flex-none">
+                        <h2 class="text-xs font-medium tracking-tight text-white">Pase Fronterizo Digital</h2>
+                        <p class="text-[9px] text-slate-400">Pre-chequeo obligatorio de ingreso</p>
+                    </div>
+
+                    <!-- Bloque de Identificación -->
+                    <div class="glass rounded-xl p-2.5 grid grid-cols-2 gap-2 flex-none">
+                        <div>
+                            <label class="block text-[8px] font-semibold text-slate-400 uppercase tracking-widest pl-0.5">Identidad</label>
+                            <input type="text" id="viajero-rut" value="19.843.211-K" class="mt-0.5 block w-full rounded-lg bg-white/5 border border-white/10 p-1.5 text-[10px] text-white focus:outline-none focus:border-blue-500/50">
+                        </div>
+                        <div>
+                            <label class="block text-[8px] font-semibold text-slate-400 uppercase tracking-widest pl-0.5">Procedencia</label>
+                            <select id="viajero-nac" class="mt-0.5 block w-full rounded-lg bg-slate-900 border border-white/10 p-1.5 text-[10px] text-slate-300 focus:outline-none focus:border-blue-500/50">
+                                    <option value="Chilena">Chile</option>
+                                    <option value="Argentina">Argentina</option>
+                                    <option value="Otra">Otra</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Bloque de Declaración SAG -->
+                    <div class="glass rounded-xl p-2.5 space-y-2 flex-none">
+                        <label class="block text-[8px] font-semibold text-slate-400 uppercase tracking-widest pl-0.5">Declaración de Bienes (SAG)</label>
+                        
+                        <div class="space-y-1.5">
+                            <div onclick="toggleCard('sag-veg')" id="card-sag-veg" class="flex items-center justify-between p-2 rounded-lg border border-white/5 bg-white/[0.02] cursor-pointer hover:bg-white/[0.05] transition-all">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs">🌱</span>
+                                    <h4 class="text-[10px] font-medium text-white">Vegetales o Semillas</h4>
+                                </div>
+                                <input type="checkbox" id="sag-veg" class="hidden">
+                            </div>
+
+                            <div onclick="toggleCard('sag-anim')" id="card-sag-anim" class="flex items-center justify-between p-2 rounded-lg border border-white/5 bg-white/[0.02] cursor-pointer hover:bg-white/[0.05] transition-all">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs">🥩</span>
+                                    <h4 class="text-[10px] font-medium text-white">Lácteos o Carnes</h4>
+                                </div>
+                                <input type="checkbox" id="sag-anim" class="hidden">
+                            </div>
+
+                            <div onclick="toggleCardMascota()" id="card-sag-masc" class="p-2 rounded-lg border border-white/5 bg-white/[0.02] cursor-pointer hover:bg-white/[0.05] space-y-1.5 transition-all">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs">🐾</span>
+                                        <h4 class="text-[10px] font-medium text-white">Mascotas</h4>
+                                    </div>
+                                    <input type="checkbox" id="viajero-mascotas" class="hidden">
+                                </div>
+
+                                <div id="sec-mascota" class="hidden pt-1.5 border-t border-white/5" onclick="event.stopPropagation();">
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <div>
+                                            <select id="mascota-especie" class="w-full text-[9px] p-1 bg-slate-900 border border-white/10 rounded-md text-slate-300">
+                                                <option value="Canino">Canino</option>
+                                                <option value="Felino">Felino</option>
+                                            </select>
+                                        </div>
+                                        <div class="flex items-center pl-1">
+                                            <label class="flex items-center space-x-1 text-[9px] text-slate-300 cursor-pointer">
+                                                <input type="checkbox" id="mascota-chip" class="rounded bg-white/5 border-white/10 text-blue-600 focus:ring-0 w-3 h-3">
+                                                <span>Microchip</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Acción Principal -->
+                    <div class="flex-none">
+                        <button onclick="generarPase()" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-semibold tracking-wider uppercase py-2.5 rounded-lg transition-all shadow-md">
+                            Sincronizar y Registrar
+                        </button>
+                    </div>
+
+                    <!-- NUEVA ZONA: Contenedor QR Optimizado (Aparece de forma nativa abajo sin romper el flujo) -->
+                    <div id="qr-container" class="hidden border-t border-white/5 pt-2 text-center animate-fade-in flex-none">
+                        <div class="inline-block p-1.5 bg-white rounded-lg shadow-inner">
+                            <img id="qr-img" src="" alt="Firma Electrónica" class="mx-auto w-16 h-16">
+                        </div>
+                        <p class="text-[8px] font-mono text-slate-500 mt-1" id="qr-token"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DISPOSITIVO 2: IPAD PRO (TERMINAL FUNCIONARIO) ==================== -->
+        <div class="flex flex-col items-center gap-2 flex-none">
+            <span class="text-[10px] uppercase font-mono tracking-wider text-slate-500">Terminal Operativa (iPadOS Tablet)</span>
+            <div class="ipad-pro bg-black overflow-hidden flex flex-col justify-between">
+                <div id="view-funcionario" class="flex-1 device-bg p-4 flex flex-row gap-4 h-full items-stretch overflow-hidden text-[11px]">
+                    
+                    <!-- Hardware Escáner Oficial -->
+                    <div class="glass rounded-xl p-3 flex flex-col justify-between shadow-xl w-1/3">
+                        <div>
+                            <span class="text-[8px] font-bold tracking-widest text-blue-400 uppercase">Hardware</span>
+                            <h3 class="text-xs font-light text-white mt-0.5 mb-2">Escáner de Control</h3>
+                            <div class="aspect-square bg-slate-950/60 rounded-lg relative flex border border-white/5 overflow-hidden">
+                                <div class="absolute inset-0 border border-blue-500/20 m-4 rounded-lg"></div>
+                                <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-60 animate-bounce mt-8"></div>
+                                <span class="m-auto text-[8px] font-mono text-slate-500 uppercase tracking-widest">Óptico Activo</span>
+                            </div>
+                        </div>
+                        <button onclick="leerCodigoQR()" class="w-full mt-2 bg-white text-slate-900 text-[10px] font-semibold tracking-wider uppercase py-2 rounded-xl hover:bg-slate-100 transition-all">
+                            Escanear QR
+                        </button>
+                    </div>
+
+                    <!-- Consola Principal de Gestión -->
+                    <div id="panel-operativo" class="w-2/3 opacity-20 transition-all duration-500 flex flex-col justify-between">
+                        <div class="glass rounded-xl p-3 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[8px] font-bold tracking-widest text-emerald-400 uppercase">Consola de Control</span>
+                                <h3 class="text-xs font-light text-white mt-0.5 mb-3 border-b border-white/5 pb-1.5">Validación Transfronteriza</h3>
+                                
+                                <div class="grid grid-cols-2 gap-3">
+                                    <!-- Tarjeta PDI -->
+                                    <div class="bg-white/[0.01] border border-white/5 p-2.5 rounded-xl space-y-2">
+                                        <div class="flex justify-between items-center border-b border-white/[0.03] pb-1">
+                                            <h4 class="text-[10px] font-semibold text-slate-400 uppercase">Migraciones PDI</h4>
+                                            <span id="status-pdi" class="bg-white/5 text-slate-400 text-[7px] font-bold tracking-wider px-1.5 py-0.5 rounded-full uppercase">Espera</span>
+                                        </div>
+                                        <div class="text-[10px] space-y-1.5 font-light">
+                                            <div class="grid grid-cols-2 gap-0.5">
+                                                <span class="text-slate-400">Documento:</span>
+                                                <span id="res-rut" class="font-mono text-white text-right font-medium truncate">-</span>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-0.5">
+                                                <span class="text-slate-400">Nacionalidad:</span>
+                                                <span id="res-nac" class="text-white text-right font-medium truncate">-</span>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-0.5">
+                                                <span class="text-slate-400">Arraigo:</span>
+                                                <span id="res-arraigo" class="text-white text-right font-medium truncate">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tarjeta SAG -->
+                                    <div class="bg-white/[0.01] border border-white/5 p-2.5 rounded-xl space-y-2">
+                                        <div class="flex justify-between items-center border-b border-white/[0.03] pb-1">
+                                            <h4 class="text-[10px] font-semibold text-slate-400 uppercase">Inspección SAG</h4>
+                                            <span id="status-sag" class="bg-white/5 text-slate-400 text-[7px] font-bold tracking-wider px-1.5 py-0.5 rounded-full uppercase">Espera</span>
+                                        </div>
+                                        
+                                        <div class="space-y-1.5">
+                                            <div class="flex justify-between items-center bg-white/[0.02] border border-white/5 p-1 rounded-md">
+                                                <span class="text-[9px] text-slate-400 truncate" id="txt-semaforo">Inactiva</span>
+                                                <div id="ios-semaforo" class="w-3 h-3 bg-slate-800 rounded-full flex items-center justify-center">
+                                                    <div class="w-1.5 h-1.5 rounded-full bg-slate-600" id="ios-semaforo-core"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="text-[10px] space-y-1 font-light">
+                                                <div class="grid grid-cols-2 gap-0.5">
+                                                    <span class="text-slate-400">Categoría:</span>
+                                                    <span id="res-sag-info" class="text-white text-right font-medium truncate">-</span>
+                                                </div>
+                                                <div class="grid grid-cols-2 gap-0.5">
+                                                    <span class="text-slate-400">Mascota:</span>
+                                                    <span id="res-masc-info" class="text-white text-right font-medium truncate">-</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Instrucciones de Apertura de Equipaje -->
+                                <div id="detalles-revision" class="text-[10px] text-rose-400/90 mt-2.5 hidden bg-rose-500/5 border border-rose-500/10 rounded-xl p-2 space-y-0.5">
+                                    <span class="text-[7px] uppercase font-bold text-slate-400 block tracking-wider">Protocolo Operativo de Apertura:</span>
+                                    <ul id="lista-detalles" class="list-disc list-inside space-y-0.5 text-[9px]"></ul>
+                                </div>
+                            </div>
+
+                            <!-- Botones Operativos Finales -->
+                            <div class="pt-2 border-t border-white/5 flex justify-end gap-2">
+                                <button onclick="concluirOperacion('decomiso')" id="btn-decomisar" disabled class="bg-red-500/10 text-red-400 border border-red-500/20 text-[9px] font-medium py-1.5 px-3.5 rounded-xl hover:bg-red-500/20 transition-all disabled:opacity-20">
+                                    Registrar Multa
+                                </button>
+                                <button onclick="concluirOperacion('aprobar')" id="btn-aprobar" disabled class="bg-blue-600 text-white text-[9px] font-medium py-1.5 px-4 rounded-xl hover:bg-blue-500 transition-all shadow-lg disabled:opacity-20">
+                                    Liberar Pase
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="w-full text-center text-[8px] text-slate-600 font-mono tracking-widest flex-none">
+        DUAL HARDWARE ENVIRONMENT // SECURE GATEWAY LAB
+    </div>
+
+    <script>
+        let dbSesionLocal = null;
+
+        function toggleCard(id) {
+            const checkbox = document.getElementById(id);
+            const card = document.getElementById('card-' + id);
+            checkbox.checked = !checkbox.checked;
+            if(checkbox.checked) card.classList.add('card-active');
+            else card.classList.remove('card-active');
+        }
+
+        function toggleCardMascota() {
+            const checkbox = document.getElementById('viajero-mascotas');
+            const card = document.getElementById('card-sag-masc');
+            const sec = document.getElementById('sec-mascota');
+            checkbox.checked = !checkbox.checked;
+
+            if(checkbox.checked) {
+                card.classList.add('card-active'); sec.classList.remove('hidden');
+            } else {
+                card.classList.remove('card-active'); sec.classList.add('hidden');
+            }
+        }
+
+        // OPTIMIZADO: Generación de QR estable mediante un Token compacto
+        function generarPase() {
+            const rut = document.getElementById('viajero-rut').value;
+            const nac = document.getElementById('viajero-nac').value;
+            const veg = document.getElementById('sag-veg').checked;
+            const anim = document.getElementById('sag-anim').checked;
+            const masc = document.getElementById('viajero-mascotas').checked;
+            const especie = document.getElementById('mascota-especie').value;
+            const chip = document.getElementById('mascota-chip').checked;
+
+            if(!rut) return alert("Ingrese un documento válido.");
+
+            // Base de datos en memoria para la interconexión dual[cite: 4]
+            dbSesionLocal = { rut, nac, veg, anim, masc, especie, chip, token: "PASS-" + rut.replace(/\./g, "").split("-")[0] + "-SAG" };
+
+            // Generamos la URL con la API pública usando la cadena limpia del Token
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(dbSesionLocal.token)}`;
+            
+            document.getElementById('qr-img').src = qrUrl;
+            document.getElementById('qr-token').innerText = dbSesionLocal.token;
+            document.getElementById('qr-container').classList.remove('hidden');
+        }
+
+        function leerCodigoQR() {
+            if(!dbSesionLocal) return alert("Primero debes completar el formulario y presionar 'Sincronizar' en el iPhone.");
+
+            document.getElementById('panel-operativo').classList.remove('opacity-20');
+            document.getElementById('res-rut').innerText = dbSesionLocal.rut;
+            document.getElementById('res-nac').innerText = dbSesionLocal.nac;
+            
+            const sPdi = document.getElementById('status-pdi');
+            sPdi.innerText = "Aprobado";
+            sPdi.className = "bg-emerald-500/10 text-emerald-400 text-[7px] font-bold tracking-wider px-1.5 py-0.5 rounded-full uppercase";
+            document.getElementById('res-arraigo').innerText = "Vigente / Libre";
+
+            const sSag = document.getElementById('status-sag');
+            const coreSemaforo = document.getElementById('ios-semaforo-core');
+            const wrapperSemaforo = document.getElementById('ios-semaforo');
+            const textSem = document.getElementById('txt-semaforo');
+            
+            const divDetalles = document.getElementById('detalles-revision');
+            const listaDetalles = document.getElementById('lista-detalles');
+            
+            listaDetalles.innerHTML = "";
+            let requiereInspeccion = false;
+
+            if (dbSesionLocal.veg) {
+                requiereInspeccion = true;
+                listaDetalles.innerHTML += `<li>Revisar empaques orgánicos / frutos frescos.</li>`;
+            }
+            if (dbSesionLocal.anim) {
+                requiereInspeccion = true;
+                listaDetalles.innerHTML += `<li>Validar sellado hermético de cárnicos / lácteos.</li>`;
+            }
+            if (dbSesionLocal.masc) {
+                requiereInspeccion = true;
+                listaDetalles.innerHTML += dbSesionLocal.chip 
+                    ? `<li>Escanear ID y verificar Microchip de la mascota.</li>`
+                    : `<li>Alerta: Mascota indocumentada. Derivar a cuarentena.</li>`;
+            }
+
+            document.getElementById('res-masc-info').innerText = dbSesionLocal.masc ? `${dbSesionLocal.especie}` : "No";
+
+            if(requiereInspeccion) {
+                document.getElementById('res-sag-info').innerText = "Revisión Física";
+                sSag.innerText = "Alerta";
+                sSag.className = "bg-rose-500/15 text-rose-400 text-[7px] font-bold tracking-wider px-1.5 py-0.5 rounded-full uppercase";
+                coreSemaforo.className = "w-1 h-1 rounded-full bg-rose-500 shadow-lg";
+                wrapperSemaforo.className = "w-3.5 h-3.5 bg-rose-500/10 border border-rose-500/30 rounded-full flex items-center justify-center animate-pulse";
+                textSem.innerText = "Inspección Requerida";
+                textSem.className = "text-[9px] font-medium text-rose-400 truncate max-w-[110px]";
+                divDetalles.classList.remove('hidden');
+            } else {
+                document.getElementById('res-sag-info').innerText = "Canal Verde";
+                sSag.innerText = "Limpio";
+                sSag.className = "bg-emerald-500/15 text-emerald-400 text-[7px] font-bold tracking-wider px-1.5 py-0.5 rounded-full uppercase";
+                coreSemaforo.className = "w-1 h-1 rounded-full bg-emerald-500 shadow-lg";
+                wrapperSemaforo.className = "w-3.5 h-3.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center justify-center";
+                textSem.innerText = "Paso Libre";
+                textSem.className = "text-[9px] font-medium text-emerald-400 truncate max-w-[110px]";
+                divDetalles.classList.add('hidden');
+            }
+
+            document.getElementById('btn-decomisar').disabled = false;
+            document.getElementById('btn-aprobar').disabled = false;
+        }
+
+        function concluirOperacion(tipo) {
+            if(tipo === 'aprobar') alert("Simulación Exitosa: Control transfronterizo aprobado y sincronizado.");
+            else alert("Simulación Exitosa: Acta de infracción/decomiso emitida.");
+            location.reload();
+        }
+    </script>
+</body>
+</html>
