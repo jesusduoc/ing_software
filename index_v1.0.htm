@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control Fronterizo - v1.0 Baseline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0a0c14; font-family: sans-serif; }
+        .chasis { background: #111524; border: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body class="text-slate-300 min-h-screen p-8 flex flex-col items-center justify-center gap-6">
+    <div class="text-center">
+        <span class="text-xs font-mono bg-blue-500/10 text-blue-400 px-2 py-1 rounded">Fase 1: Baseline Inicial</span>
+        <h1 class="text-xl font-bold text-white mt-2">Maquetación Estática de Interfaces Aisladas</h1>
+    </div>
+
+    <div class="flex flex-row gap-8 items-center justify-center w-full max-w-5xl">
+        <div class="chasis w-[280px] h-[520px] rounded-[32px] p-4 flex flex-col justify-start gap-4">
+            <h2 class="text-center text-xs font-bold text-white border-b border-white/5 pb-2">Pase Fronterizo Digital</h2>
+            <div class="space-y-3 opacity-60 pointer-events-none">
+                <input type="text" value="19.843.211-K" class="w-full bg-white/5 border border-white/10 rounded p-2 text-xs text-white">
+                <div class="bg-white/5 p-2 rounded border border-white/10 text-[10px]">🌱 Vegetales o Semillas</div>
+                <div class="bg-white/5 p-2 rounded border border-white/10 text-[10px]">🥩 Lácteos o Carnes</div>
+                <div class="bg-white/5 p-2 rounded border border-white/10 text-[10px]">🐾 Mascotas</div>
+            </div>
+            <button class="w-full bg-blue-600 text-white text-xs py-2 rounded-xl font-bold uppercase tracking-wider mt-auto opacity-50 cursor-not-allowed">Sincronizar y Registrar</button>
+        </div>
+
+        <div class="chasis w-[540px] h-[360px] rounded-2xl p-4 flex flex-row gap-4 opacity-40">
+            <div class="w-1/3 bg-black/40 rounded-xl p-3 border border-white/5 flex flex-col justify-between">
+                <span class="text-[9px] font-mono text-slate-500">HARDWARE OPTICO</span>
+                <button class="w-full bg-white text-black text-[10px] font-bold py-1.5 rounded-lg cursor-not-allowed" disabled>Escanear QR</button>
+            </div>
+            <div class="w-2/3 bg-black/20 rounded-xl p-4 border border-white/5 flex flex-col justify-between">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-white/5 pb-1">Validación Transfronteriza</h3>
+                <div class="text-center my-auto text-xs text-slate-600 font-mono uppercase">Consola Inactiva / Sin Enlace</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
